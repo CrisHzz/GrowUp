@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Grow Up Together</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { 
+      --carmesi: #DC143C; 
+      --carmesi-light: #FF6B8A;
+      --carmesi-dark: #B91C3C;
+    }
+    
+    /* Custom animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(220, 20, 60, 0.1); }
+      50% { box-shadow: 0 0 30px rgba(220, 20, 60, 0.2); }
+    }
+    
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .float-animation { animation: float 6s ease-in-out infinite; }
+    .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+    
+    .gradient-bg {
+      background: linear-gradient(-45deg, #f8fafc, #e2e8f0, #f1f5f9, #ffffff);
+      background-size: 400% 400%;
+      animation: gradient-shift 15s ease infinite;
+    }
+    
+    .card-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    }
+    
+    .icon-gradient {
+      background: linear-gradient(135deg, var(--carmesi) 0%, var(--carmesi-light) 100%);
+    }
+    
+    .text-gradient {
+      background: linear-gradient(135deg, var(--carmesi) 0%, var(--carmesi-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* Glass morphism effect */
+    .glass {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Custom hover effects */
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 0 40px rgba(220, 20, 60, 0.1);
+    }
+    
+    /* Particle background */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(220, 20, 60, 0.1);
+      border-radius: 50%;
+      animation: float 8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="gradient-bg text-gray-900 min-h-screen relative overflow-x-hidden">
+
+  <!-- Animated particles background -->
+  <div class="particles">
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+    <div class="particle" style="left: 70%; animation-delay: 2.5s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 4.5s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 1.5s;"></div>
+  </div>
+
+  <!-- Barra superior -->
+  <header class="glass sticky top-0 z-50 border-b border-white/20">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo izq -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl icon-gradient flex items-center justify-center pulse-glow">
+          <i data-lucide="trending-up" class="w-6 h-6 text-white"></i>
+        </div>
+        <span class="text-2xl font-extrabold text-gradient">Grow Up Together</span>
+      </div>
+
+      <!-- Menú centrado -->
+      <nav class="hidden md:flex absolute left-1/2 -translate-x-1/2 space-x-8 text-gray-700 font-medium">
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Inicio
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Sobre nosotros
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Misión y visión
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Términos y condiciones
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+      </nav>
+
+      <!-- Perfil der -->
+      <div class="flex items-center space-x-4">
+        <div class="hidden md:flex flex-col items-end">
+          <span class="text-sm font-semibold text-gray-800">Bienvenido</span>
+          <span class="text-xs text-gray-500">Usuario</span>
+        </div>
+        <a href="profile.html" class="w-12 h-12 rounded-full glass flex items-center justify-center hover:scale-110 transition-all duration-300 pulse-glow">
+          <i data-lucide="user" class="w-6 h-6 text-[var(--carmesi)]"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero section -->
+  <section class="max-w-6xl mx-auto px-6 py-8">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold text-gradient mb-4 float-animation">
+        Tu Dashboard Personal
+      </h1>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        Gestiona todos los aspectos importantes de tu vida en un solo lugar con herramientas inteligentes y seguimiento personalizado.
+      </p>
+    </div>
+  </section>
+
+  <!-- Tarjetas principales -->
+  <main class="max-w-6xl mx-auto px-6 pb-12">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <!-- Mi Progreso -->
+      <a href="progress.html" class="group card-gradient border border-white/50 rounded-3xl shadow-lg card-hover flex flex-col items-center text-center p-8 min-h-[480px] relative overflow-hidden">
+        <!-- Decorative background elements -->
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[var(--carmesi)]/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-[var(--carmesi)]/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+        
+        <!-- Icono principal -->
+        <div class="w-20 h-20 rounded-2xl icon-gradient flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-300 pulse-glow relative z-10">
+          <i data-lucide="trending-up" class="w-10 h-10 text-white"></i>
+        </div>
+        
+        <h3 class="text-xl font-bold mb-3 text-gray-800">Mi Progreso</h3>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">
+          Seguimiento inteligente de metas y logros personales con visualizaciones avanzadas y análisis de tendencias.
+        </p>
+        
+        <div class="mt-auto pt-4">
+          <span class="inline-flex items-center text-[var(--carmesi)] font-semibold group-hover:text-[var(--carmesi-dark)] transition-colors">
+            Explorar <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></i>
+          </span>
+        </div>
+      </a>
+
+      <!-- Laboral y Tributario -->
+      <a href="dian.html" class="group card-gradient border border-white/50 rounded-3xl shadow-lg card-hover flex flex-col items-center text-center p-8 min-h-[480px] relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-green-500/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+        
+        <div class="w-20 h-20 rounded-2xl icon-gradient flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-300 pulse-glow relative z-10">
+          <i data-lucide="briefcase" class="w-10 h-10 text-white"></i>
+        </div>
+        
+        <h3 class="text-xl font-bold mb-3 text-gray-800">Laboral y Tributario</h3>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">
+          Gestión completa de documentos laborales, aportes y obligaciones fiscales con recordatorios automáticos.
+        </p>
+        
+        <!-- Status indicators -->
+        <div class="flex space-x-2 mb-4">
+          <div class="w-3 h-3 bg-green-400 rounded-full"></div>
+          <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+          <div class="w-3 h-3 bg-gray-300 rounded-full"></div>
+        </div>
+        <span class="text-xs text-gray-500 mb-4">2 documentos pendientes</span>
+        
+        <div class="mt-auto pt-4">
+          <span class="inline-flex items-center text-[var(--carmesi)] font-semibold group-hover:text-[var(--carmesi-dark)] transition-colors">
+            Gestionar <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></i>
+          </span>
+        </div>
+      </a>
+
+      <!-- Deberes Civiles -->
+      <a href="civil.html" class="group card-gradient border border-white/50 rounded-3xl shadow-lg card-hover flex flex-col items-center text-center p-8 min-h-[480px] relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-purple-500/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-indigo-500/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+        
+        <div class="w-20 h-20 rounded-2xl icon-gradient flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-300 pulse-glow relative z-10">
+          <i data-lucide="shield-check" class="w-10 h-10 text-white"></i>
+        </div>
+        
+        <h3 class="text-xl font-bold mb-3 text-gray-800">Deberes Civiles</h3>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">
+          Control de pasaporte, DNI y trámites ciudadanos con recordatorios inteligentes y seguimiento de estados.
+        </p>
+        
+        <!-- Document status -->
+        <div class="grid grid-cols-2 gap-2 mb-4 w-full">
+          <div class="bg-green-50 border border-green-200 rounded-lg p-2">
+            <span class="text-xs text-green-700 font-medium">DNI ✓</span>
+          </div>
+          <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-2">
+            <span class="text-xs text-yellow-700 font-medium">Pasaporte ⏳</span>
+          </div>
+        </div>
+        
+        <div class="mt-auto pt-4">
+          <span class="inline-flex items-center text-[var(--carmesi)] font-semibold group-hover:text-[var(--carmesi-dark)] transition-colors">
+            Revisar <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></i>
+          </span>
+        </div>
+      </a>
+
+      <!-- Ayudas Estatales -->
+      <a href="helpEducation.html" class="group card-gradient border border-white/50 rounded-3xl shadow-lg card-hover flex flex-col items-center text-center p-8 min-h-[480px] relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-emerald-500/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-teal-500/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+        
+        <div class="w-20 h-20 rounded-2xl icon-gradient flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-300 pulse-glow relative z-10">
+          <i data-lucide="heart-handshake" class="w-10 h-10 text-white"></i>
+        </div>
+        
+        <h3 class="text-xl font-bold mb-3 text-gray-800">Ayudas Estatales</h3>
+        <p class="text-sm text-gray-600 leading-relaxed mb-6">
+          Descubre becas, subsidios y fondos disponibles personalizados según tu perfil y necesidades específicas.
+        </p>
+        
+        <!-- Available opportunities -->
+        <div class="bg-gradient-to-r from-[var(--carmesi)]/10 to-[var(--carmesi-light)]/10 rounded-lg p-3 mb-4 w-full">
+          <span class="text-sm font-semibold text-[var(--carmesi)]">3 oportunidades disponibles</span>
+        </div>
+        
+        <div class="mt-auto pt-4">
+          <span class="inline-flex items-center text-[var(--carmesi)] font-semibold group-hover:text-[var(--carmesi-dark)] transition-colors">
+            Descubrir <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></i>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- Footer section -->
+  <footer class="glass border-t border-white/20 mt-16">
+    <div class="max-w-6xl mx-auto px-6 py-8">
+      <div class="text-center">
+        <div class="flex items-center justify-center space-x-3 mb-4">
+          <div class="w-8 h-8 rounded-lg icon-gradient flex items-center justify-center">
+            <i data-lucide="trending-up" class="w-4 h-4 text-white"></i>
+          </div>
+          <span class="text-lg font-bold text-gradient">Grow Up Together</span>
+        </div>
+        <p class="text-sm text-gray-600">
+          Creciendo juntos hacia un futuro mejor • © 2024
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script> 
+    lucide.createIcons(); 
+    
+    // Add some interactive particles
+    document.addEventListener('DOMContentLoaded', function() {
+      const particles = document.querySelector('.particles');
+      
+      // Add more dynamic particles
+      for (let i = 0; i < 15; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 8 + 's';
+        particle.style.animationDuration = (Math.random() * 4 + 6) + 's';
+        particles.appendChild(particle);
+      }
+    });
+  </script>
+</body>
+</html>

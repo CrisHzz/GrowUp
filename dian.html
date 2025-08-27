@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Laboral y Tributario – Grow Up Together</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { 
+      --carmesi: #DC143C; 
+      --carmesi-light: #FF6B8A;
+      --carmesi-dark: #B91C3C;
+    }
+    
+    /* Custom animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(220, 20, 60, 0.1); }
+      50% { box-shadow: 0 0 30px rgba(220, 20, 60, 0.2); }
+    }
+    
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .float-animation { animation: float 6s ease-in-out infinite; }
+    .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+    
+    .gradient-bg {
+      background: linear-gradient(-45deg, #f8fafc, #e2e8f0, #f1f5f9, #ffffff);
+      background-size: 400% 400%;
+      animation: gradient-shift 15s ease infinite;
+    }
+    
+    .card-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    }
+    
+    .icon-gradient {
+      background: linear-gradient(135deg, var(--carmesi) 0%, var(--carmesi-light) 100%);
+    }
+    
+    .text-gradient {
+      background: linear-gradient(135deg, var(--carmesi) 0%, var(--carmesi-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* Glass morphism effect */
+    .glass {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Custom hover effects */
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 0 40px rgba(220, 20, 60, 0.1);
+    }
+    
+    /* Particle background */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(220, 20, 60, 0.1);
+      border-radius: 50%;
+      animation: float 8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="gradient-bg text-gray-900 min-h-screen relative overflow-x-hidden">
+
+  <!-- Animated particles background -->
+  <div class="particles">
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+    <div class="particle" style="left: 70%; animation-delay: 2.5s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 4.5s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 1.5s;"></div>
+  </div>
+  <!-- Barra superior -->
+  <header class="glass sticky top-0 z-50 border-b border-white/20">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo izq -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl icon-gradient flex items-center justify-center pulse-glow">
+          <i data-lucide="trending-up" class="w-6 h-6 text-white"></i>
+        </div>
+        <span class="text-2xl font-extrabold text-gradient">Grow Up Together</span>
+      </div>
+
+      <!-- Menú centrado -->
+      <nav class="hidden md:flex absolute left-1/2 -translate-x-1/2 space-x-8 text-gray-700 font-medium">
+        <a href="index.html" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Inicio
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Sobre nosotros
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Misión y visión
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Términos y condiciones
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+      </nav>
+
+      <!-- Perfil der -->
+      <div class="flex items-center space-x-4">
+        <div class="hidden md:flex flex-col items-end">
+          <span class="text-sm font-semibold text-gray-800">Bienvenido</span>
+          <span class="text-xs text-gray-500">Usuario</span>
+        </div>
+        <a href="profile.html" class="w-12 h-12 rounded-full glass flex items-center justify-center hover:scale-110 transition-all duration-300 pulse-glow">
+          <i data-lucide="user" class="w-6 h-6 text-[var(--carmesi)]"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero section -->
+  <section class="max-w-6xl mx-auto px-6 py-8">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold text-gradient mb-4 float-animation">
+        Laboral y Tributario
+      </h1>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-6">
+        Puntos clave para entender tus obligaciones económicas en Colombia con herramientas inteligentes y seguimiento personalizado.
+      </p>
+      
+      <!-- Aviso importante -->
+      <div class="glass rounded-3xl border border-white/50 shadow-lg p-6 max-w-4xl mx-auto mb-6">
+        <div class="flex items-center justify-center space-x-3 mb-3">
+          <div class="w-8 h-8 rounded-lg icon-gradient flex items-center justify-center">
+            <i data-lucide="alert-circle" class="w-5 h-5 text-white"></i>
+          </div>
+          <span class="text-lg font-semibold text-gradient">Información Base 2025</span>
+        </div>
+        <p class="text-gray-700">
+          <strong>Salario Mínimo (SMMLV):</strong> $1.423.500 | <strong>Auxilio de transporte:</strong> $200.000 | <strong>UVT 2025:</strong> $49.799
+        </p>
+        <p class="text-sm text-gray-600 mt-2">
+      No es asesoría legal/tributaria; verificá siempre en las fuentes oficiales.
+    </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido -->
+  <main class="max-w-6xl mx-auto px-6 pb-12">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- Columna 1: ¿Pago impuestos ganando el mínimo? -->
+      <article class="lg:col-span-1 card-gradient border border-white/50 rounded-3xl shadow-lg card-hover p-8 relative overflow-hidden">
+        <!-- Decorative background elements -->
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[var(--carmesi)]/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-[var(--carmesi)]/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+        <div class="flex items-center gap-3 mb-4 relative z-10">
+          <div class="w-12 h-12 rounded-2xl icon-gradient flex items-center justify-center pulse-glow">
+            <i data-lucide="calculator" class="w-7 h-7 text-white"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-800">Impuestos si gano ~ SMMLV</h2>
+      </div>
+
+      <div class="space-y-4 text-sm leading-6 text-gray-700">
+        <p>
+          <!-- Retención -->
+          <strong>Retención en la fuente (mensual):</strong> para asalariados inicia desde
+          <em>95 UVT</em> de base depurada. Con UVT 2025 ($49.799) eso es aprox.
+          <strong>$4.730.905/mes</strong>. Si devengás <em>1 SMMLV</em>, normalmente <strong>no te retienen</strong>.
+        </p>
+
+        <div class="rounded-xl glass border border-white/50 p-4 relative z-10">
+          <p class="text-sm font-semibold text-[var(--carmesi)] mb-2">Ejemplo rápido</p>
+          <p class="text-sm">Salario: <strong>$1.423.500</strong> → muy por debajo del umbral de $4,73M, por lo que la retención sería 0 (si no hay otros ingresos/deducciones especiales).</p>
+        </div>
+
+        <p>
+          <!-- Declarar renta -->
+          <strong>Declaración de renta de personas naturales:</strong>
+          Para la declaración que se presenta en 2025 (por el año gravable 2024) estás obligado si,
+          entre otros, tus <em>ingresos brutos anuales</em> fueron ≥ <strong>1.400 UVT</strong> o tu
+          <em>patrimonio bruto</em> fue ≥ <strong>4.500 UVT</strong> (topes del AG 2024). A nivel práctico,
+          alguien con salario de 1 SMMLV durante el año <strong>no alcanza esos topes</strong>.
+        </p>
+
+        <p class="text-xs text-gray-500">
+          Nota: los topes de declarar se expresan en UVT del año declarado; la retención mensual usa la UVT vigente del año en curso.
+        </p>
+      </div>
+    </article>
+
+    <!-- Columna 2: Antes de aceptar un trabajo -->
+      <article class="lg:col-span-1 card-gradient border border-white/50 rounded-3xl shadow-lg card-hover p-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-green-500/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+        <div class="flex items-center gap-3 mb-4 relative z-10">
+          <div class="w-12 h-12 rounded-2xl icon-gradient flex items-center justify-center pulse-glow">
+            <i data-lucide="briefcase" class="w-7 h-7 text-white"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-800">Antes de conseguir trabajo</h2>
+      </div>
+
+      <ul class="list-disc list-inside space-y-2 text-sm text-gray-700">
+        <li><strong>Tipo de contrato:</strong> término fijo/indefinido u honorarios. Lee periodo de prueba y causales de terminación.</li>
+        <li><strong>Jornada máxima:</strong> reducción gradual por Ley 2101/2021. En 2025 baja a <strong>44 h/semana</strong> desde el <em>15 de julio</em>, sin bajar salario.</li>
+        <li><strong>Prestaciones sociales:</strong> prima de servicios, cesantías, intereses a las cesantías (12% anual) y vacaciones. Verifica fechas de pago y consignación.</li>
+        <li><strong>Seguridad social:</strong> afiliación a EPS y pensión; ARL la elige y paga el empleador (dependientes). Para independientes, revisar bases y porcentajes de aporte.</li>
+        <li><strong>Salario y auxilios:</strong> al menos SMMLV vigente. Auxilio de transporte aplica si ganas ≤ 2 SMMLV.</li>
+        <li><strong>DIAN:</strong> tener RUT actualizado y (si te corresponde) firma electrónica para trámites.</li>
+      </ul>
+
+        <div class="mt-4 glass rounded-xl border border-white/50 p-4 relative z-10">
+          <p class="text-sm font-semibold text-[var(--carmesi)] mb-2">Tip importante</p>
+          <p class="text-sm text-gray-700">Pedí <em>oferta por escrito</em> (cargo, funciones, salario, prestaciones y ciudad). Si es por honorarios, aclará retenciones y quién asume aportes.</p>
+      </div>
+    </article>
+
+      <!-- Columna 3: Viajar "tax free" (régimen viajeros) -->
+      <article class="lg:col-span-1 card-gradient border border-white/50 rounded-3xl shadow-lg card-hover p-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-purple-500/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-indigo-500/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+        <div class="flex items-center gap-3 mb-4 relative z-10">
+          <div class="w-12 h-12 rounded-2xl icon-gradient flex items-center justify-center pulse-glow">
+            <i data-lucide="plane" class="w-7 h-7 text-white"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-800">Viajar "tax free" a Colombia</h2>
+      </div>
+
+      <div class="space-y-3 text-sm leading-6 text-gray-700">
+        <p><strong>Régimen de viajeros</strong> (equipaje personal y compras no comerciales):</p>
+        <ul class="list-disc list-inside space-y-1">
+          <li><strong>Franquicia sin impuestos:</strong> mercancías (no personales) hasta <strong>USD 2.000</strong> en total.</li>
+          <li><strong>Con tributo único 15%:</strong> puedes traer <em>hasta USD 3.000 adicionales</em> (ciertas condiciones, p. ej. permanencia mínima de 5 días en el exterior), con límites de unidades (p. ej. 3 por tipo para varios bienes y hasta 10 de la misma clase para uso personal/familiar).</li>
+          <li>Si es <em>equipaje no acompañado</em>, se paga el 15% de tributo único.</li>
+          <li>Siempre presenta el equipaje a la autoridad y declara cuando corresponda (Formulario 530).</li>
+        </ul>
+        <div class="glass rounded-xl border border-white/50 p-4 relative z-10">
+          <p class="text-sm font-semibold text-[var(--carmesi)] mb-2">Consejo</p>
+          <p class="text-sm text-gray-700">Llevá facturas a mano; la autoridad puede pedirlas si hay duda del valor.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Bloque de enlaces y recordatorios -->
+    <section class="lg:col-span-3">
+        <div class="card-gradient border border-white/50 rounded-3xl shadow-lg card-hover p-8 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-emerald-500/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+          <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-teal-500/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+          <div class="flex items-center gap-3 mb-6 relative z-10">
+            <div class="w-10 h-10 rounded-2xl icon-gradient flex items-center justify-center pulse-glow">
+              <i data-lucide="info" class="w-6 h-6 text-white"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800">Fuentes oficiales y útiles</h3>
+          </div>
+          <div class="grid md:grid-cols-2 gap-6 text-sm relative z-10">
+            <div class="space-y-3">
+              <a class="flex items-center gap-2 p-3 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300" target="_blank" rel="noopener" href="https://www.presidencia.gov.co/prensa/Paginas/El-salario-minimo-para-2025-aumentara-el-9-54-porciento-y-queda-en-1423500-presidente-Gustavo-Petro-241224.aspx">
+                <i data-lucide="external-link" class="w-4 h-4 text-[var(--carmesi)]"></i>
+                <span class="text-gray-700 hover:text-[var(--carmesi)]">Salario mínimo 2025 y auxilio de transporte</span>
+              </a>
+              <a class="flex items-center gap-2 p-3 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300" target="_blank" rel="noopener" href="https://www.dian.gov.co/normatividad/Normatividad/Resoluci%C3%B3n%20000193%20de%2004-12-2024.pdf">
+                <i data-lucide="external-link" class="w-4 h-4 text-[var(--carmesi)]"></i>
+                <span class="text-gray-700 hover:text-[var(--carmesi)]">Resolución DIAN – UVT 2025 ($49.799)</span>
+              </a>
+              <a class="flex items-center gap-2 p-3 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300" target="_blank" rel="noopener" href="https://www.dian.gov.co/Viajeros-y-Servicios-aduaneros/Paginas/Modalidad-viajeros.aspx">
+                <i data-lucide="external-link" class="w-4 h-4 text-[var(--carmesi)]"></i>
+                <span class="text-gray-700 hover:text-[var(--carmesi)]">DIAN – Modalidad de viajeros</span>
+              </a>
+              <a class="flex items-center gap-2 p-3 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300" target="_blank" rel="noopener" href="https://www.dian.gov.co/Viajeros-y-Servicios-aduaneros/Paginas/Declaracion-de-viajeros-Formulario-530.aspx">
+                <i data-lucide="external-link" class="w-4 h-4 text-[var(--carmesi)]"></i>
+                <span class="text-gray-700 hover:text-[var(--carmesi)]">DIAN – Declaración de viajeros (Form. 530)</span>
+              </a>
+            </div>
+            <div class="space-y-3">
+              <a class="flex items-center gap-2 p-3 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300" target="_blank" rel="noopener" href="https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=166506">
+                <i data-lucide="external-link" class="w-4 h-4 text-[var(--carmesi)]"></i>
+                <span class="text-gray-700 hover:text-[var(--carmesi)]">Ley 2101/2021 – Reducción jornada laboral</span>
+              </a>
+              <a class="flex items-center gap-2 p-3 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300" target="_blank" rel="noopener" href="https://www.dian.gov.co/Paginas/Vencimientos-tributarios-agosto-2025.aspx">
+                <i data-lucide="external-link" class="w-4 h-4 text-[var(--carmesi)]"></i>
+                <span class="text-gray-700 hover:text-[var(--carmesi)]">DIAN – Calendario y topes (declaración 2025)</span>
+              </a>
+              <a class="flex items-center gap-2 p-3 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300" target="_blank" rel="noopener" href="https://normograma.dian.gov.co/dian/compilacion/docs/oficio_dian_7654_2025.htm">
+                <i data-lucide="external-link" class="w-4 h-4 text-[var(--carmesi)]"></i>
+                <span class="text-gray-700 hover:text-[var(--carmesi)]">DIAN – Concepto sobre retención (Art. 383 ET)</span>
+              </a>
+              <a class="flex items-center gap-2 p-3 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300" target="_blank" rel="noopener" href="https://www.dian.gov.co/aduanas/Regimen-de-Aduanas/Presentacion/Documents/Presentacion_1165_2019.pdf">
+                <i data-lucide="external-link" class="w-4 h-4 text-[var(--carmesi)]"></i>
+                <span class="text-gray-700 hover:text-[var(--carmesi)]">DIAN – Presentación Decreto 1165 (cupos USD 2.000 / 3.000)</span>
+              </a>
+            </div>
+          </div>
+          <div class="glass rounded-xl border border-white/50 p-4 mt-6 relative z-10">
+            <p class="text-sm text-gray-600">
+              Esta sección es introductoria. Para casos particulares (deducciones, dependientes, ingresos mixtos, etc.) consultá a un profesional.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer section -->
+  <footer class="glass border-t border-white/20 mt-16">
+    <div class="max-w-6xl mx-auto px-6 py-8">
+      <div class="text-center">
+        <div class="flex items-center justify-center space-x-3 mb-4">
+          <div class="w-8 h-8 rounded-lg icon-gradient flex items-center justify-center">
+            <i data-lucide="trending-up" class="w-4 h-4 text-white"></i>
+          </div>
+          <span class="text-lg font-bold text-gradient">Grow Up Together</span>
+        </div>
+        <p class="text-sm text-gray-600">
+          Creciendo juntos hacia un futuro mejor • © 2024
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script> 
+    lucide.createIcons(); 
+    
+    // Add some interactive particles
+    document.addEventListener('DOMContentLoaded', function() {
+      const particles = document.querySelector('.particles');
+      
+      // Add more dynamic particles
+      for (let i = 0; i < 15; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 8 + 's';
+        particle.style.animationDuration = (Math.random() * 4 + 6) + 's';
+        particles.appendChild(particle);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ayudas Estatales – Grow Up Together</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { 
+      --carmesi: #DC143C; 
+      --carmesi-light: #FF6B8A;
+      --carmesi-dark: #B91C3C;
+    }
+    
+    /* Custom animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(220, 20, 60, 0.1); }
+      50% { box-shadow: 0 0 30px rgba(220, 20, 60, 0.2); }
+    }
+    
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .float-animation { animation: float 6s ease-in-out infinite; }
+    .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+    
+    .gradient-bg {
+      background: linear-gradient(-45deg, #f8fafc, #e2e8f0, #f1f5f9, #ffffff);
+      background-size: 400% 400%;
+      animation: gradient-shift 15s ease infinite;
+    }
+    
+    .card-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    }
+    
+    .icon-gradient {
+      background: linear-gradient(135deg, var(--carmesi) 0%, var(--carmesi-light) 100%);
+    }
+    
+    .text-gradient {
+      background: linear-gradient(135deg, var(--carmesi) 0%, var(--carmesi-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* Glass morphism effect */
+    .glass {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Custom hover effects */
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 0 40px rgba(220, 20, 60, 0.1);
+    }
+    
+    /* Particle background */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(220, 20, 60, 0.1);
+      border-radius: 50%;
+      animation: float 8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="gradient-bg text-gray-900 min-h-screen relative overflow-x-hidden">
+
+  <!-- Animated particles background -->
+  <div class="particles">
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+    <div class="particle" style="left: 70%; animation-delay: 2.5s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 4.5s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 1.5s;"></div>
+  </div>
+
+  <!-- Barra superior -->
+  <header class="glass sticky top-0 z-50 border-b border-white/20">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo izq -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl icon-gradient flex items-center justify-center pulse-glow">
+          <i data-lucide="trending-up" class="w-6 h-6 text-white"></i>
+        </div>
+        <span class="text-2xl font-extrabold text-gradient">Grow Up Together</span>
+      </div>
+
+      <!-- Menú centrado -->
+      <nav class="hidden md:flex absolute left-1/2 -translate-x-1/2 space-x-8 text-gray-700 font-medium">
+        <a href="index.html" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Inicio
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Sobre nosotros
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Misión y visión
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Términos y condiciones
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+      </nav>
+
+      <!-- Perfil der -->
+      <div class="flex items-center space-x-4">
+        <div class="hidden md:flex flex-col items-end">
+          <span class="text-sm font-semibold text-gray-800">Bienvenido</span>
+          <span class="text-xs text-gray-500">Usuario</span>
+        </div>
+        <a href="profile.html" class="w-12 h-12 rounded-full glass flex items-center justify-center hover:scale-110 transition-all duration-300 pulse-glow">
+          <i data-lucide="user" class="w-6 h-6 text-[var(--carmesi)]"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero section -->
+  <section class="max-w-6xl mx-auto px-6 py-8">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold text-gradient mb-4 float-animation">
+        Ayudas Estatales y Becas
+      </h1>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-6">
+        Descubre oportunidades de financiación educativa en Colombia con herramientas inteligentes y seguimiento personalizado.
+      </p>
+      
+      <!-- Aviso importante -->
+      <div class="glass rounded-3xl border border-white/50 shadow-lg p-6 max-w-4xl mx-auto">
+        <div class="flex items-center justify-center space-x-3 mb-3">
+          <div class="w-8 h-8 rounded-lg icon-gradient flex items-center justify-center">
+            <i data-lucide="alert-circle" class="w-5 h-5 text-white"></i>
+          </div>
+          <span class="text-lg font-semibold text-gradient">Información Importante</span>
+        </div>
+        <p class="text-gray-700">
+          Las convocatorias y requisitos pueden cambiar. Verificá siempre en los sitios oficiales los términos actualizados.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido -->
+  <main class="max-w-6xl mx-auto px-6 pb-12">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+      <!-- SAPIENCIA MEDELLÍN -->
+      <article class="card-gradient border border-white/50 rounded-3xl shadow-lg card-hover p-8 relative overflow-hidden">
+        <!-- Decorative background elements -->
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[var(--carmesi)]/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-[var(--carmesi)]/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+
+        <div class="flex items-center gap-3 mb-4 relative z-10">
+          <div class="w-12 h-12 rounded-2xl icon-gradient flex items-center justify-center pulse-glow">
+            <i data-lucide="graduation-cap" class="w-7 h-7 text-white"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-800">Sapiencia - Alcaldía de Medellín</h2>
+        </div>
+        
+        <p class="text-sm text-gray-600 mb-4 relative z-10">Fondo de recursos ordinarios para educación superior en Medellín.</p>
+
+        <div class="grid md:grid-cols-1 gap-6 relative z-10">
+          <div>
+            <h3 class="font-semibold mb-3 text-gray-800">¿Qué ofrece?</h3>
+            <ul class="list-disc list-inside space-y-2 text-sm text-gray-700">
+              <li><strong>Financiación de pregrados y posgrados</strong> en instituciones de educación superior acreditadas.</li>
+              <li><strong>Créditos educativos condonables</strong> con tasas preferenciales para ciudadanos de Medellín.</li>
+              <li><strong>Apoyo de sostenimiento</strong> para estudiantes de escasos recursos económicos.</li>
+              <li><strong>Becas de excelencia académica</strong> para los mejores estudiantes de la ciudad.</li>
+            </ul>
+          </div>
+          
+          <div>
+            <h3 class="font-semibold mb-3 text-gray-800">Requisitos generales</h3>
+            <ul class="list-disc list-inside space-y-2 text-sm text-gray-700">
+              <li>Ser ciudadano de Medellín con mínimo 2 años de residencia.</li>
+              <li>Estar admitido en un programa de educación superior acreditado.</li>
+              <li>Demostrar necesidad económica según el SISBEN.</li>
+              <li>Mantener buen rendimiento académico.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Status indicator -->
+        <div class="mt-6 relative z-10">
+          <div class="bg-gradient-to-r from-[var(--carmesi)]/10 to-[var(--carmesi-light)]/10 rounded-xl p-4">
+            <div class="flex items-center gap-2 mb-2">
+              <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+              <span class="text-sm font-semibold text-[var(--carmesi)]">Convocatoria activa</span>
+            </div>
+            <p class="text-xs text-gray-600">Revisa las fechas de inscripción en el portal oficial</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mt-6 relative z-10">
+          <a href="https://www.sapiencia.gov.co/" 
+             class="px-4 py-2 rounded-xl text-white icon-gradient hover:scale-105 transition-all duration-300 text-sm font-medium shadow-lg"
+             target="_blank" rel="noopener">
+            Portal oficial
+          </a>
+          <a href="https://www.sapiencia.gov.co/convocatorias/"
+             class="px-4 py-2 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300 text-sm font-medium" target="_blank" rel="noopener">
+            Ver convocatorias
+          </a>
+          <a href="https://www.sapiencia.gov.co/requisitos/"
+             class="px-4 py-2 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300 text-sm font-medium" target="_blank" rel="noopener">
+            Requisitos detallados
+          </a>
+        </div>
+      </article>
+
+      <!-- BECAS GOBIERNO NACIONAL -->
+      <article class="card-gradient border border-white/50 rounded-3xl shadow-lg card-hover p-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-green-500/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+
+        <div class="flex items-center gap-3 mb-4 relative z-10">
+          <div class="w-12 h-12 rounded-2xl icon-gradient flex items-center justify-center pulse-glow">
+            <i data-lucide="award" class="w-7 h-7 text-white"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-800">Becas del Gobierno Nacional</h2>
+        </div>
+        
+        <p class="text-sm text-gray-600 mb-4 relative z-10">Programas de financiación educativa del Ministerio de Educación Nacional.</p>
+
+        <div class="grid md:grid-cols-1 gap-6 relative z-10">
+          <div>
+            <h3 class="font-semibold mb-3 text-gray-800">Programas disponibles</h3>
+            <ul class="list-disc list-inside space-y-2 text-sm text-gray-700">
+              <li><strong>Programa Ser Pilo Paga</strong> y su continuación con <strong>Generación E</strong>.</li>
+              <li><strong>Becas de excelencia docente</strong> para formar maestros de alta calidad.</li>
+              <li><strong>Programa Jóvenes Investigadores</strong> para fomentar la investigación.</li>
+              <li><strong>Becas para víctimas del conflicto</strong> armado en Colombia.</li>
+            </ul>
+          </div>
+          
+          <div>
+            <h3 class="font-semibold mb-3 text-gray-800">Modalidades de apoyo</h3>
+            <ul class="list-disc list-inside space-y-2 text-sm text-gray-700">
+              <li><strong>Crédito-beca:</strong> condonable por rendimiento académico.</li>
+              <li><strong>Auxilios de sostenimiento:</strong> para gastos de manutención.</li>
+              <li><strong>Becas internacionales:</strong> para estudios en el exterior.</li>
+              <li><strong>Apoyo a comunidades étnicas</strong> y poblaciones vulnerables.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Multiple status indicators -->
+        <div class="mt-6 space-y-3 relative z-10">
+          <div class="glass rounded-xl border border-white/50 p-4">
+            <div class="flex items-center gap-2 mb-1">
+              <div class="w-3 h-3 bg-blue-400 rounded-full"></div>
+              <span class="text-sm font-semibold text-blue-600">ICETEX - Créditos educativos</span>
+            </div>
+            <p class="text-xs text-gray-600">Instituto Colombiano de Crédito Educativo y Estudios Técnicos</p>
+          </div>
+          
+          <div class="glass rounded-xl border border-white/50 p-4">
+            <div class="flex items-center gap-2 mb-1">
+              <div class="w-3 h-3 bg-purple-400 rounded-full"></div>
+              <span class="text-sm font-semibold text-purple-600">Ministerio de Educación</span>
+            </div>
+            <p class="text-xs text-gray-600">Convocatorias nacionales de becas y auxilios</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mt-6 relative z-10">
+          <a href="https://www.icetex.gov.co/" 
+             class="px-4 py-2 rounded-xl text-white icon-gradient hover:scale-105 transition-all duration-300 text-sm font-medium shadow-lg"
+             target="_blank" rel="noopener">
+            ICETEX
+          </a>
+          <a href="https://www.mineducacion.gov.co/"
+             class="px-4 py-2 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300 text-sm font-medium" target="_blank" rel="noopener">
+            MinEducación
+          </a>
+          <a href="https://www.colombiaaprende.edu.co/"
+             class="px-4 py-2 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300 text-sm font-medium" target="_blank" rel="noopener">
+            Colombia Aprende
+          </a>
+        </div>
+      </article>
+
+      <!-- TIPS Y CONSEJOS -->
+      <section class="lg:col-span-2">
+        <div class="card-gradient border border-white/50 rounded-3xl shadow-lg card-hover p-8 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-emerald-500/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+          <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-teal-500/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+
+          <div class="flex items-center gap-3 mb-6 relative z-10">
+            <div class="w-10 h-10 rounded-2xl icon-gradient flex items-center justify-center pulse-glow">
+              <i data-lucide="lightbulb" class="w-6 h-6 text-white"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-800">Consejos para aplicar exitosamente</h3>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6 relative z-10">
+            <div class="glass rounded-xl border border-white/50 p-4">
+              <div class="flex items-center gap-2 mb-3">
+                <i data-lucide="calendar" class="w-5 h-5 text-[var(--carmesi)]"></i>
+                <h4 class="font-semibold text-gray-800">Planificación</h4>
+              </div>
+              <ul class="text-sm text-gray-700 space-y-1">
+                <li>• Revisa fechas de convocatorias con anticipación</li>
+                <li>• Prepara todos los documentos requeridos</li>
+                <li>• Mantén actualizados tus datos personales</li>
+              </ul>
+            </div>
+
+            <div class="glass rounded-xl border border-white/50 p-4">
+              <div class="flex items-center gap-2 mb-3">
+                <i data-lucide="file-text" class="w-5 h-5 text-[var(--carmesi)]"></i>
+                <h4 class="font-semibold text-gray-800">Documentación</h4>
+              </div>
+              <ul class="text-sm text-gray-700 space-y-1">
+                <li>• Certificados de estudio actualizados</li>
+                <li>• Documentos de identidad vigentes</li>
+                <li>• Pruebas de situación socioeconómica</li>
+              </ul>
+            </div>
+
+            <div class="glass rounded-xl border border-white/50 p-4">
+              <div class="flex items-center gap-2 mb-3">
+                <i data-lucide="target" class="w-5 h-5 text-[var(--carmesi)]"></i>
+                <h4 class="font-semibold text-gray-800">Estrategia</h4>
+              </div>
+              <ul class="text-sm text-gray-700 space-y-1">
+                <li>• Aplica a múltiples convocatorias</li>
+                <li>• Destaca tus logros académicos y personales</li>
+                <li>• Busca asesoría en tu institución educativa</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="glass rounded-xl border border-white/50 p-4 mt-6 relative z-10">
+            <p class="text-sm text-gray-600">
+              <strong class="text-[var(--carmesi)]">Recuerda:</strong> La perseverancia es clave. Si no obtienes una beca en la primera convocatoria, sigue intentando y mejorando tu perfil académico y personal.
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer section -->
+  <footer class="glass border-t border-white/20 mt-16">
+    <div class="max-w-6xl mx-auto px-6 py-8">
+      <div class="text-center">
+        <div class="flex items-center justify-center space-x-3 mb-4">
+          <div class="w-8 h-8 rounded-lg icon-gradient flex items-center justify-center">
+            <i data-lucide="trending-up" class="w-4 h-4 text-white"></i>
+          </div>
+          <span class="text-lg font-bold text-gradient">Grow Up Together</span>
+        </div>
+        <p class="text-sm text-gray-600">
+          Tu futuro educativo empieza aquí. Explora todas las oportunidades disponibles.
+        </p>
+        <p class="text-sm text-gray-600">
+          Creciendo juntos hacia un futuro mejor • © 2024
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script> 
+    lucide.createIcons(); 
+    
+    // Add some interactive particles
+    document.addEventListener('DOMContentLoaded', function() {
+      const particles = document.querySelector('.particles');
+      
+      // Add more dynamic particles
+      for (let i = 0; i < 15; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 8 + 's';
+        particle.style.animationDuration = (Math.random() * 4 + 6) + 's';
+        particles.appendChild(particle);
+      }
+    });
+  </script>
+</body>
+</html>

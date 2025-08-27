@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Deberes Civiles – Grow Up Together</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { 
+      --carmesi: #DC143C; 
+      --carmesi-light: #FF6B8A;
+      --carmesi-dark: #B91C3C;
+    }
+    
+    /* Custom animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(220, 20, 60, 0.1); }
+      50% { box-shadow: 0 0 30px rgba(220, 20, 60, 0.2); }
+    }
+    
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .float-animation { animation: float 6s ease-in-out infinite; }
+    .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+    
+    .gradient-bg {
+      background: linear-gradient(-45deg, #f8fafc, #e2e8f0, #f1f5f9, #ffffff);
+      background-size: 400% 400%;
+      animation: gradient-shift 15s ease infinite;
+    }
+    
+    .card-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    }
+    
+    .icon-gradient {
+      background: linear-gradient(135deg, var(--carmesi) 0%, var(--carmesi-light) 100%);
+    }
+    
+    .text-gradient {
+      background: linear-gradient(135deg, var(--carmesi) 0%, var(--carmesi-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* Glass morphism effect */
+    .glass {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Custom hover effects */
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 0 40px rgba(220, 20, 60, 0.1);
+    }
+    
+    /* Particle background */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(220, 20, 60, 0.1);
+      border-radius: 50%;
+      animation: float 8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="gradient-bg text-gray-900 min-h-screen relative overflow-x-hidden">
+
+  <!-- Animated particles background -->
+  <div class="particles">
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+    <div class="particle" style="left: 70%; animation-delay: 2.5s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 4.5s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 1.5s;"></div>
+  </div>
+  <!-- Barra superior -->
+  <header class="glass sticky top-0 z-50 border-b border-white/20">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo izq -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl icon-gradient flex items-center justify-center pulse-glow">
+          <i data-lucide="trending-up" class="w-6 h-6 text-white"></i>
+        </div>
+        <span class="text-2xl font-extrabold text-gradient">Grow Up Together</span>
+      </div>
+
+      <!-- Menú centrado -->
+      <nav class="hidden md:flex absolute left-1/2 -translate-x-1/2 space-x-8 text-gray-700 font-medium">
+        <a href="index.html" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Inicio
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Sobre nosotros
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Misión y visión
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Términos y condiciones
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+      </nav>
+
+      <!-- Perfil der -->
+      <div class="flex items-center space-x-4">
+        <div class="hidden md:flex flex-col items-end">
+          <span class="text-sm font-semibold text-gray-800">Bienvenido</span>
+          <span class="text-xs text-gray-500">Usuario</span>
+        </div>
+        <a href="profile.html" class="w-12 h-12 rounded-full glass flex items-center justify-center hover:scale-110 transition-all duration-300 pulse-glow">
+          <i data-lucide="user" class="w-6 h-6 text-[var(--carmesi)]"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero section -->
+  <section class="max-w-6xl mx-auto px-6 py-8">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold text-gradient mb-4 float-animation">
+        Deberes Civiles
+      </h1>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-6">
+        Guía rápida para tramitar tus documentos en Colombia con herramientas inteligentes y seguimiento personalizado.
+      </p>
+      
+      <!-- Aviso importante -->
+      <div class="glass rounded-3xl border border-white/50 shadow-lg p-6 max-w-4xl mx-auto">
+        <div class="flex items-center justify-center space-x-3 mb-3">
+          <div class="w-8 h-8 rounded-lg icon-gradient flex items-center justify-center">
+            <i data-lucide="alert-circle" class="w-5 h-5 text-white"></i>
+          </div>
+          <span class="text-lg font-semibold text-gradient">Información Importante</span>
+        </div>
+        <p class="text-gray-700">
+          Los requisitos, costos y citas pueden cambiar. Verificá siempre en los sitios oficiales enlazados abajo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido -->
+  <main class="max-w-6xl mx-auto px-6 pb-12">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+      <!-- PASAPORTE -->
+      <article class="card-gradient border border-white/50 rounded-3xl shadow-lg card-hover p-8 relative overflow-hidden">
+        <!-- Decorative background elements -->
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[var(--carmesi)]/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-[var(--carmesi)]/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+        <div class="flex items-center gap-3 mb-4 relative z-10">
+          <div class="w-12 h-12 rounded-2xl icon-gradient flex items-center justify-center pulse-glow">
+            <i data-lucide="globe" class="w-7 h-7 text-white"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-800">Pasaporte colombiano</h2>
+        </div>
+      <p class="text-sm text-gray-600 mb-4">Trámite ante la Cancillería o gobernaciones autorizadas.</p>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <h3 class="font-medium mb-2">Pasos rápidos</h3>
+          <ol class="list-decimal list-inside space-y-1 text-sm text-gray-700">
+            <li>Revisá <em>clases</em>, requisitos y costos.</li>
+            <li>Agendá cita en una oficina de pasaportes.</li>
+            <li>Presentate con documento, captura biométrica y pago.</li>
+            <li>Reclamá tu pasaporte según te indiquen.</li>
+          </ol>
+        </div>
+        <div>
+          <h3 class="font-medium mb-2">Requisitos típicos</h3>
+          <ul class="list-disc list-inside space-y-1 text-sm text-gray-700">
+            <li>Cédula de ciudadanía (original y copia). Para menores: registro civil y acompañante.</li>
+            <li>Pasaporte anterior (si lo tenés).</li>
+            <li>Comprobante de pago/caja según oficina.</li>
+          </ul>
+        </div>
+      </div>
+
+        <div class="flex flex-wrap gap-3 mt-6 relative z-10">
+          <a href="https://www.cancilleria.gov.co/tramites_servicios/pasaportes"
+             class="px-4 py-2 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300 text-sm font-medium" target="_blank" rel="noopener">
+            Info oficial
+          </a>
+          <a href="https://tramitesmre.cancilleria.gov.co/tramites/enlinea/pasaporte/solicitar.xhtml"
+             class="px-4 py-2 rounded-xl text-white icon-gradient hover:scale-105 transition-all duration-300 text-sm font-medium shadow-lg"
+             target="_blank" rel="noopener">
+            Solicitar / Agendar
+          </a>
+          <a href="https://www.cancilleria.gov.co/tramites_servicios/pasaportes/costos"
+             class="px-4 py-2 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300 text-sm font-medium" target="_blank" rel="noopener">
+            Costos y puntos
+          </a>
+        </div>
+      </article>
+
+      <!-- LICENCIA DE CONDUCCIÓN -->
+      <article class="card-gradient border border-white/50 rounded-3xl shadow-lg card-hover p-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-green-500/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+        <div class="flex items-center gap-3 mb-4 relative z-10">
+          <div class="w-12 h-12 rounded-2xl icon-gradient flex items-center justify-center pulse-glow">
+            <i data-lucide="car" class="w-7 h-7 text-white"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-800">Licencia de conducción</h2>
+        </div>
+      <p class="text-sm text-gray-600 mb-4">Se expide en los organismos de tránsito. Consulta y registro en el RUNT.</p>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <h3 class="font-medium mb-2">Pasos rápidos</h3>
+          <ol class="list-decimal list-inside space-y-1 text-sm text-gray-700">
+            <li>Inscribite en el <strong>RUNT</strong> y verifica que no tengas multas.</li>
+            <li>Presentá examen médico en un <em>CRC</em> autorizado.</li>
+            <li>Realizá curso y pruebas en un centro de enseñanza (si es primera vez).</li>
+            <li>Agenda y tramita en tu organismo de tránsito.</li>
+          </ol>
+        </div>
+        <div>
+          <h3 class="font-medium mb-2">Requisitos típicos</h3>
+          <ul class="list-disc list-inside space-y-1 text-sm text-gray-700">
+            <li>Documento de identidad.</li>
+            <li>Estar a paz y salvo por multas.</li>
+            <li>Certificados de aptitud (CRC) y, si aplica, curso teórico–práctico.</li>
+          </ul>
+        </div>
+      </div>
+
+        <div class="flex flex-wrap gap-3 mt-6 relative z-10">
+          <a href="https://mintransporte.gov.co/publicaciones/11445/wwwruntgovco-unico-portal-disponible-del-runt/"
+             class="px-4 py-2 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300 text-sm font-medium" target="_blank" rel="noopener">
+            Portal oficial del RUNT
+          </a>
+          <a href="https://www.runt.gov.co/consultaCiudadana/"
+             class="px-4 py-2 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300 text-sm font-medium" target="_blank" rel="noopener">
+            Consultas RUNT
+          </a>
+          <a href="https://www.ventanillamovilidad.com.co/tramites/expedicion-licencia-conduccion"
+             class="px-4 py-2 rounded-xl text-white icon-gradient hover:scale-105 transition-all duration-300 text-sm font-medium shadow-lg"
+             target="_blank" rel="noopener">
+            Paso a paso (Bogotá)
+          </a>
+          <a href="https://web.mintransporte.gov.co/certificadoslc"
+             class="px-4 py-2 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300 text-sm font-medium" target="_blank" rel="noopener">
+            Certificado historial de conductor
+          </a>
+        </div>
+      </article>
+
+      <!-- CÉDULA DE CIUDADANÍA -->
+      <article class="card-gradient border border-white/50 rounded-3xl shadow-lg card-hover p-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-purple-500/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-indigo-500/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+        <div class="flex items-center gap-3 mb-4 relative z-10">
+          <div class="w-12 h-12 rounded-2xl icon-gradient flex items-center justify-center pulse-glow">
+            <i data-lucide="id-card" class="w-7 h-7 text-white"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-800">Cédula de ciudadanía</h2>
+        </div>
+      <p class="text-sm text-gray-600 mb-4">Trámite a cargo de la Registraduría Nacional del Estado Civil.</p>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <h3 class="font-medium mb-2">Pasos rápidos</h3>
+          <ol class="list-decimal list-inside space-y-1 text-sm text-gray-700">
+            <li>Consultá el trámite que necesitás: primera vez, duplicado, rectificación.</li>
+            <li>Reservá cita (si tu sede lo requiere) o asistí según modalidad.</li>
+            <li>Presentá documentos y captura biométrica.</li>
+            <li>Haz seguimiento y reclamá el documento.</li>
+          </ol>
+        </div>
+        <div>
+          <h3 class="font-medium mb-2">Requisitos típicos</h3>
+          <ul class="list-disc list-inside space-y-1 text-sm text-gray-700">
+            <li>Registro civil/TI (para primera vez al cumplir 18).</li>
+            <li>Para duplicado: datos y comprobante según canal (incluye opción digital).</li>
+          </ul>
+        </div>
+      </div>
+
+        <div class="flex flex-wrap gap-3 mt-6 relative z-10">
+          <a href="https://www.registraduria.gov.co/-Tramites-de-la-cedula-de-ciudadania-.html"
+             class="px-4 py-2 rounded-xl text-white icon-gradient hover:scale-105 transition-all duration-300 text-sm font-medium shadow-lg"
+             target="_blank" rel="noopener">
+            Trámites de cédula (oficial)
+          </a>
+          <a href="https://www.registraduria.gov.co/Agendamiento-de-citas-7070.html"
+             class="px-4 py-2 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300 text-sm font-medium" target="_blank" rel="noopener">
+            Agendar cita
+          </a>
+          <a href="https://www.registraduria.gov.co/Cedula-digital-Duplicado-7586.html"
+             class="px-4 py-2 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300 text-sm font-medium" target="_blank" rel="noopener">
+            Duplicado cédula digital
+          </a>
+        </div>
+      </article>
+
+      <!-- LIBRETA MILITAR -->
+      <article class="card-gradient border border-white/50 rounded-3xl shadow-lg card-hover p-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-emerald-500/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-teal-500/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+        <div class="flex items-center gap-3 mb-4 relative z-10">
+          <div class="w-12 h-12 rounded-2xl icon-gradient flex items-center justify-center pulse-glow">
+            <i data-lucide="shield-check" class="w-7 h-7 text-white"></i>
+          </div>
+          <h2 class="text-2xl font-bold text-gray-800">Libreta militar (definir situación)</h2>
+        </div>
+      <p class="text-sm text-gray-600 mb-4">Se gestiona en línea y ante la Dirección de Reclutamiento.</p>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <h3 class="font-medium mb-2">Pasos rápidos</h3>
+          <ol class="list-decimal list-inside space-y-1 text-sm text-gray-700">
+            <li>Registrate en el portal oficial <em>libretamilitar.mil.co</em>.</li>
+            <li>Completá la inscripción y subí tus documentos.</li>
+            <li>Atendé citaciones/exámenes si aplica.</li>
+            <li>Consulta liquidación, paga y genera tu certificado o tarjeta.</li>
+          </ol>
+        </div>
+        <div>
+          <h3 class="font-medium mb-2">Documentos comunes</h3>
+          <ul class="list-disc list-inside space-y-1 text-sm text-gray-700">
+            <li>Cédula o contraseña y registro civil.</li>
+            <li>Soportes de estudio/trabajo y situación socioeconómica (si aplica).</li>
+          </ul>
+        </div>
+      </div>
+
+        <div class="flex flex-wrap gap-3 mt-6 relative z-10">
+          <a href="https://www.gov.co/noticias/detalle/578"
+             class="px-4 py-2 rounded-xl text-white icon-gradient hover:scale-105 transition-all duration-300 text-sm font-medium shadow-lg" target="_blank" rel="noopener">
+            Cómo sacar la libreta (GOV.CO)
+          </a>
+          <a href="https://www.gov.co/noticias/detalle/567"
+             class="px-4 py-2 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300 text-sm font-medium" target="_blank" rel="noopener">
+            Certificado / copia
+          </a>
+          <a href="https://www.ejercito.mil.co/"
+             class="px-4 py-2 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300 text-sm font-medium" target="_blank" rel="noopener">
+            Ejército Nacional
+          </a>
+        </div>
+
+        <p class="text-xs text-gray-500 mt-4 relative z-10">
+          Nota: este trámite NO se realiza en consulados, según la Cancillería.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer section -->
+  <footer class="glass border-t border-white/20 mt-16">
+    <div class="max-w-6xl mx-auto px-6 py-8">
+      <div class="text-center">
+        <div class="flex items-center justify-center space-x-3 mb-4">
+          <div class="w-8 h-8 rounded-lg icon-gradient flex items-center justify-center">
+            <i data-lucide="trending-up" class="w-4 h-4 text-white"></i>
+          </div>
+          <span class="text-lg font-bold text-gradient">Grow Up Together</span>
+        </div>
+        <p class="text-sm text-gray-600">
+          Guía informativa. Verificá siempre requisitos, costos y disponibilidad en las páginas oficiales enlazadas.
+        </p>
+        <p class="text-sm text-gray-600">
+          Creciendo juntos hacia un futuro mejor • © 2024
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script> 
+    lucide.createIcons(); 
+    
+    // Add some interactive particles
+    document.addEventListener('DOMContentLoaded', function() {
+      const particles = document.querySelector('.particles');
+      
+      // Add more dynamic particles
+      for (let i = 0; i < 15; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 8 + 's';
+        particle.style.animationDuration = (Math.random() * 4 + 6) + 's';
+        particles.appendChild(particle);
+      }
+    });
+  </script>
+</body>
+</html>

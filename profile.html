@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Perfil – Grow Up Together</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { 
+      --carmesi: #DC143C; 
+      --carmesi-light: #FF6B8A;
+      --carmesi-dark: #B91C3C;
+    }
+    
+    /* Custom animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(220, 20, 60, 0.1); }
+      50% { box-shadow: 0 0 30px rgba(220, 20, 60, 0.2); }
+    }
+    
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .float-animation { animation: float 6s ease-in-out infinite; }
+    .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+    
+    .gradient-bg {
+      background: linear-gradient(-45deg, #f8fafc, #e2e8f0, #f1f5f9, #ffffff);
+      background-size: 400% 400%;
+      animation: gradient-shift 15s ease infinite;
+    }
+    
+    .card-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    }
+    
+    .icon-gradient {
+      background: linear-gradient(135deg, var(--carmesi) 0%, var(--carmesi-light) 100%);
+    }
+    
+    .text-gradient {
+      background: linear-gradient(135deg, var(--carmesi) 0%, var(--carmesi-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* Glass morphism effect */
+    .glass {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Custom hover effects */
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 0 40px rgba(220, 20, 60, 0.1);
+    }
+    
+    /* Particle background */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(220, 20, 60, 0.1);
+      border-radius: 50%;
+      animation: float 8s ease-in-out infinite;
+    }
+    
+    .brand { color: var(--carmesi); }
+    .brand-bg { background: linear-gradient(135deg, var(--carmesi) 0%, var(--carmesi-light) 100%); }
+    .brand-ring:hover { box-shadow: 0 0 0 3px rgba(220,20,60,.35); }
+  </style>
+</head>
+<body class="gradient-bg text-gray-900 min-h-screen relative overflow-x-hidden">
+
+  <!-- Animated particles background -->
+  <div class="particles">
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+    <div class="particle" style="left: 70%; animation-delay: 2.5s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 4.5s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 1.5s;"></div>
+  </div>
+
+  <!-- Barra superior -->
+  <header class="glass sticky top-0 z-50 border-b border-white/20">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo izq -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl icon-gradient flex items-center justify-center pulse-glow">
+          <i data-lucide="trending-up" class="w-6 h-6 text-white"></i>
+        </div>
+        <span class="text-2xl font-extrabold text-gradient">Grow Up Together</span>
+      </div>
+
+      <!-- Menú centrado -->
+      <nav class="hidden md:flex absolute left-1/2 -translate-x-1/2 space-x-8 text-gray-700 font-medium">
+        <a href="index.html" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Inicio
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Sobre nosotros
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Misión y visión
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Términos y condiciones
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+      </nav>
+
+      <!-- Perfil der -->
+      <div class="flex items-center space-x-4">
+        <a href="index.html" class="inline-flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i> Volver al dashboard
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero section -->
+  <section class="max-w-4xl mx-auto px-6 py-8">
+    <div class="text-center mb-12">
+      <h1 class="text-4xl md:text-5xl font-bold text-gradient mb-4 float-animation">
+        Perfil del Usuario
+      </h1>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        Actualizá tus datos personales con herramientas inteligentes y seguimiento personalizado.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contenido -->
+  <main class="max-w-4xl mx-auto px-6 pb-12">
+    <div class="card-gradient border border-white/50 rounded-3xl shadow-lg card-hover relative overflow-hidden">
+      <!-- Decorative background elements -->
+      <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[var(--carmesi)]/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+      <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-[var(--carmesi)]/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+      
+      <div class="px-8 py-6 border-b border-white/20 flex items-center gap-4 relative z-10">
+        <div class="w-16 h-16 rounded-2xl icon-gradient flex items-center justify-center pulse-glow">
+          <i data-lucide="user-round" class="w-8 h-8 text-white"></i>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-gray-800">Información Personal</h2>
+          <p class="text-gray-600">Actualizá y gestiona tus datos personales de forma segura.</p>
+        </div>
+      </div>
+
+      <form id="profileForm" class="px-8 py-8 space-y-8 relative z-10">
+        <!-- Nombre y Apellido -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label for="nombre" class="block text-sm font-semibold text-gray-800 mb-2">Nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="given-name" required
+                   class="w-full px-4 py-3 rounded-xl glass border border-white/50 focus:border-[var(--carmesi)] focus:ring-[var(--carmesi)] focus:ring-2 transition-all duration-300"/>
+          </div>
+          <div>
+            <label for="apellido" class="block text-sm font-semibold text-gray-800 mb-2">Apellido</label>
+            <input id="apellido" name="apellido" type="text" autocomplete="family-name" required
+                   class="w-full px-4 py-3 rounded-xl glass border border-white/50 focus:border-[var(--carmesi)] focus:ring-[var(--carmesi)] focus:ring-2 transition-all duration-300"/>
+          </div>
+        </div>
+
+        <!-- Fecha de nacimiento -->
+        <div>
+          <label for="fecha" class="block text-sm font-semibold text-gray-800 mb-2">Fecha de nacimiento</label>
+          <input id="fecha" name="fecha" type="date" required
+                 class="w-full md:w-1/2 px-4 py-3 rounded-xl glass border border-white/50 focus:border-[var(--carmesi)] focus:ring-[var(--carmesi)] focus:ring-2 transition-all duration-300"/>
+        </div>
+
+        <!-- ¿Tenés hermanos? -->
+        <fieldset class="space-y-4">
+          <legend class="text-sm font-semibold text-gray-800">¿Tenés hermanos?</legend>
+          <div class="flex items-center gap-6">
+            <label class="inline-flex items-center gap-3 p-3 rounded-xl glass border border-white/50 cursor-pointer hover:scale-105 transition-all duration-300">
+              <input type="radio" name="hermanos" value="si" class="text-[var(--carmesi)] focus:ring-[var(--carmesi)] w-4 h-4">
+              <span class="font-medium">Sí</span>
+            </label>
+            <label class="inline-flex items-center gap-3 p-3 rounded-xl glass border border-white/50 cursor-pointer hover:scale-105 transition-all duration-300">
+              <input type="radio" name="hermanos" value="no" class="text-[var(--carmesi)] focus:ring-[var(--carmesi)] w-4 h-4">
+              <span class="font-medium">No</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Género -->
+        <fieldset class="space-y-4">
+          <legend class="text-sm font-semibold text-gray-800">Género</legend>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <label class="inline-flex items-center gap-3 p-3 rounded-xl glass border border-white/50 cursor-pointer hover:scale-105 transition-all duration-300">
+              <input type="radio" name="genero" value="Femenino" class="text-[var(--carmesi)] focus:ring-[var(--carmesi)] w-4 h-4">
+              <span class="font-medium text-sm">Femenino</span>
+            </label>
+            <label class="inline-flex items-center gap-3 p-3 rounded-xl glass border border-white/50 cursor-pointer hover:scale-105 transition-all duration-300">
+              <input type="radio" name="genero" value="Masculino" class="text-[var(--carmesi)] focus:ring-[var(--carmesi)] w-4 h-4">
+              <span class="font-medium text-sm">Masculino</span>
+            </label>
+            <label class="inline-flex items-center gap-3 p-3 rounded-xl glass border border-white/50 cursor-pointer hover:scale-105 transition-all duration-300">
+              <input type="radio" name="genero" value="No binario" class="text-[var(--carmesi)] focus:ring-[var(--carmesi)] w-4 h-4">
+              <span class="font-medium text-sm">No binario</span>
+            </label>
+            <label class="inline-flex items-center gap-3 p-3 rounded-xl glass border border-white/50 cursor-pointer hover:scale-105 transition-all duration-300">
+              <input type="radio" name="genero" value="Prefiero no decir" class="text-[var(--carmesi)] focus:ring-[var(--carmesi)] w-4 h-4">
+              <span class="font-medium text-sm">Prefiero no decir</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Familiar en entidad gubernamental -->
+        <fieldset class="space-y-4">
+          <legend class="text-sm font-semibold text-gray-800">
+            ¿Algún familiar pertenece a una entidad gubernamental (militar, policía, seguridad, etc.)?
+          </legend>
+          <div class="flex items-center gap-6">
+            <label class="inline-flex items-center gap-3 p-3 rounded-xl glass border border-white/50 cursor-pointer hover:scale-105 transition-all duration-300">
+              <input type="radio" name="familiar_gob" value="si" class="text-[var(--carmesi)] focus:ring-[var(--carmesi)] w-4 h-4">
+              <span class="font-medium">Sí</span>
+            </label>
+            <label class="inline-flex items-center gap-3 p-3 rounded-xl glass border border-white/50 cursor-pointer hover:scale-105 transition-all duration-300">
+              <input type="radio" name="familiar_gob" value="no" class="text-[var(--carmesi)] focus:ring-[var(--carmesi)] w-4 h-4">
+              <span class="font-medium">No</span>
+            </label>
+          </div>
+
+          <!-- Detalles (se muestra solo si responde Sí) -->
+          <div id="detalleGob" class="hidden space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <label class="inline-flex items-center gap-3 p-3 rounded-xl glass border border-white/50 cursor-pointer hover:scale-105 transition-all duration-300">
+                <input type="checkbox" name="areas" value="Militar" class="text-[var(--carmesi)] focus:ring-[var(--carmesi)] w-4 h-4">
+                <span class="font-medium text-sm">Militar</span>
+              </label>
+              <label class="inline-flex items-center gap-3 p-3 rounded-xl glass border border-white/50 cursor-pointer hover:scale-105 transition-all duration-300">
+                <input type="checkbox" name="areas" value="Policía" class="text-[var(--carmesi)] focus:ring-[var(--carmesi)] w-4 h-4">
+                <span class="font-medium text-sm">Policía</span>
+              </label>
+              <label class="inline-flex items-center gap-3 p-3 rounded-xl glass border border-white/50 cursor-pointer hover:scale-105 transition-all duration-300">
+                <input type="checkbox" name="areas" value="Seguridad" class="text-[var(--carmesi)] focus:ring-[var(--carmesi)] w-4 h-4">
+                <span class="font-medium text-sm">Seguridad</span>
+              </label>
+              <label class="inline-flex items-center gap-3 p-3 rounded-xl glass border border-white/50 cursor-pointer hover:scale-105 transition-all duration-300">
+                <input type="checkbox" name="areas" value="Justicia/penitenciaria" class="text-[var(--carmesi)] focus:ring-[var(--carmesi)] w-4 h-4">
+                <span class="font-medium text-sm">Justicia / penitenciaria</span>
+              </label>
+              <label class="inline-flex items-center gap-3 p-3 rounded-xl glass border border-white/50 cursor-pointer hover:scale-105 transition-all duration-300">
+                <input type="checkbox" name="areas" value="Inteligencia" class="text-[var(--carmesi)] focus:ring-[var(--carmesi)] w-4 h-4">
+                <span class="font-medium text-sm">Inteligencia</span>
+              </label>
+              <label class="inline-flex items-center gap-3 p-3 rounded-xl glass border border-white/50 cursor-pointer hover:scale-105 transition-all duration-300">
+                <input type="checkbox" name="areas" value="Otra" class="text-[var(--carmesi)] focus:ring-[var(--carmesi)] w-4 h-4">
+                <span class="font-medium text-sm">Otra</span>
+              </label>
+            </div>
+            <div>
+              <label for="detalle" class="block text-sm font-semibold text-gray-800 mb-2">Detalles (opcional)</label>
+              <textarea id="detalle" name="detalle" rows="4"
+                        class="w-full px-4 py-3 rounded-xl glass border border-white/50 focus:border-[var(--carmesi)] focus:ring-[var(--carmesi)] focus:ring-2 transition-all duration-300"
+                        placeholder="Ej.: grado, entidad, relación, etc."></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Acciones -->
+        <div class="flex items-center justify-end gap-4 pt-6">
+          <button type="button" id="btnBorrar"
+                  class="px-6 py-3 rounded-xl glass border border-white/50 text-gray-700 hover:scale-105 transition-all duration-300 font-medium">
+            <i data-lucide="trash-2" class="w-4 h-4 mr-2 inline"></i>
+            Limpiar
+          </button>
+          <button type="submit"
+                  class="px-6 py-3 rounded-xl text-white brand-bg hover:scale-105 transition-all duration-300 font-medium shadow-lg">
+            <i data-lucide="save" class="w-4 h-4 mr-2 inline"></i>
+            Guardar cambios
+          </button>
+        </div>
+
+        <!-- Mensaje -->
+        <div id="msg" class="hidden mt-4 p-4 rounded-xl glass border border-white/50"></div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Footer section -->
+  <footer class="glass border-t border-white/20 mt-16">
+    <div class="max-w-6xl mx-auto px-6 py-8">
+      <div class="text-center">
+        <div class="flex items-center justify-center space-x-3 mb-4">
+          <div class="w-8 h-8 rounded-lg icon-gradient flex items-center justify-center">
+            <i data-lucide="trending-up" class="w-4 h-4 text-white"></i>
+          </div>
+          <span class="text-lg font-bold text-gradient">Grow Up Together</span>
+        </div>
+        <p class="text-sm text-gray-600">
+          Creciendo juntos hacia un futuro mejor • © 2024
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    
+    // Add some interactive particles
+    document.addEventListener('DOMContentLoaded', function() {
+      const particles = document.querySelector('.particles');
+      
+      // Add more dynamic particles
+      for (let i = 0; i < 15; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 8 + 's';
+        particle.style.animationDuration = (Math.random() * 4 + 6) + 's';
+        particles.appendChild(particle);
+      }
+    });
+
+    const form = document.getElementById('profileForm');
+    const msg  = document.getElementById('msg');
+    const detalleGob = document.getElementById('detalleGob');
+    const STORAGE_KEY = 'gut_profile_v1';
+
+    // Toggle de detalles gubernamentales
+    form.addEventListener('change', (e) => {
+      if (e.target.name === 'familiar_gob') {
+        detalleGob.classList.toggle('hidden', e.target.value !== 'si');
+      }
+    });
+
+    // Cargar datos guardados
+    function loadProfile() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+
+      ['nombre','apellido','fecha','detalle'].forEach(id => {
+        if (data[id]) document.getElementById(id).value = data[id];
+      });
+
+      // Radios
+      if (data.hermanos) (form.querySelector(`input[name="hermanos"][value="${data.hermanos}"]`)||{}).checked = true;
+      if (data.genero) (form.querySelector(`input[name="genero"][value="${data.genero}"]`)||{}).checked = true;
+      if (data.familiar_gob) {
+        (form.querySelector(`input[name="familiar_gob"][value="${data.familiar_gob}"]`)||{}).checked = true;
+        detalleGob.classList.toggle('hidden', data.familiar_gob !== 'si');
+      }
+      // Checkboxes
+      if (Array.isArray(data.areas)) {
+        form.querySelectorAll('input[name="areas"]').forEach(chk => {
+          chk.checked = data.areas.includes(chk.value);
+        });
+      }
+    }
+
+    // Guardar
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const data = Object.fromEntries(fd.entries());
+
+      // áreas (checkboxes)
+      data.areas = Array.from(form.querySelectorAll('input[name="areas"]:checked')).map(c => c.value);
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+      msg.className = 'text-sm text-green-700 bg-green-50 border-green-200';
+      msg.innerHTML = '<i data-lucide="check-circle" class="w-4 h-4 inline mr-2"></i>¡Listo! Datos guardados en este navegador.';
+      msg.classList.remove('hidden');
+      lucide.createIcons();
+    });
+
+    // Limpiar
+    document.getElementById('btnBorrar').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      form.reset();
+      detalleGob.classList.add('hidden');
+      msg.className = 'text-sm text-gray-600 bg-gray-50 border-gray-200';
+      msg.innerHTML = '<i data-lucide="info" class="w-4 h-4 inline mr-2"></i>Formulario limpio. (Se borraron los datos guardados).';
+      msg.classList.remove('hidden');
+      lucide.createIcons();
+    });
+
+    loadProfile();
+  </script>
+</body>
+</html>

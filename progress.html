@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Progreso – Grow Up Together</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root { 
+      --carmesi: #DC143C; 
+      --carmesi-light: #FF6B8A;
+      --carmesi-dark: #B91C3C;
+    }
+    
+    /* Custom animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(220, 20, 60, 0.1); }
+      50% { box-shadow: 0 0 30px rgba(220, 20, 60, 0.2); }
+    }
+    
+    @keyframes gradient-shift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .float-animation { animation: float 6s ease-in-out infinite; }
+    .pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+    
+    .gradient-bg {
+      background: linear-gradient(-45deg, #f8fafc, #e2e8f0, #f1f5f9, #ffffff);
+      background-size: 400% 400%;
+      animation: gradient-shift 15s ease infinite;
+    }
+    
+    .card-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    }
+    
+    .icon-gradient {
+      background: linear-gradient(135deg, var(--carmesi) 0%, var(--carmesi-light) 100%);
+    }
+    
+    .text-gradient {
+      background: linear-gradient(135deg, var(--carmesi) 0%, var(--carmesi-light) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* Glass morphism effect */
+    .glass {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Custom hover effects */
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 0 40px rgba(220, 20, 60, 0.1);
+    }
+    
+    /* Particle background */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(220, 20, 60, 0.1);
+      border-radius: 50%;
+      animation: float 8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="gradient-bg text-gray-900 min-h-screen relative overflow-x-hidden">
+
+  <!-- Animated particles background -->
+  <div class="particles">
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 40%; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 60%; animation-delay: 5s;"></div>
+    <div class="particle" style="left: 70%; animation-delay: 2.5s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 4.5s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 1.5s;"></div>
+  </div>
+  <!-- Barra superior -->
+  <header class="glass sticky top-0 z-50 border-b border-white/20">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo izq -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl icon-gradient flex items-center justify-center pulse-glow">
+          <i data-lucide="trending-up" class="w-6 h-6 text-white"></i>
+        </div>
+        <span class="text-2xl font-extrabold text-gradient">Grow Up Together</span>
+      </div>
+
+      <!-- Menú centrado -->
+      <nav class="hidden md:flex absolute left-1/2 -translate-x-1/2 space-x-8 text-gray-700 font-medium">
+        <a href="index.html" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Inicio
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Sobre nosotros
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Misión y visión
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+        <a href="#" class="hover:text-[var(--carmesi)] transition-all duration-300 hover:scale-105 relative group">
+          Términos y condiciones
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-[var(--carmesi)] transition-all duration-300 group-hover:w-full"></span>
+        </a>
+      </nav>
+
+      <!-- Perfil der -->
+      <div class="flex items-center space-x-4">
+        <div class="hidden md:flex flex-col items-end">
+          <span class="text-sm font-semibold text-gray-800">Bienvenido</span>
+          <span class="text-xs text-gray-500">Usuario</span>
+        </div>
+        <a href="profile.html" class="w-12 h-12 rounded-full glass flex items-center justify-center hover:scale-110 transition-all duration-300 pulse-glow">
+          <i data-lucide="user" class="w-6 h-6 text-[var(--carmesi)]"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero section -->
+  <section class="max-w-6xl mx-auto px-6 py-8">
+    <div class="text-center mb-12">
+      <h1 id="saludo" class="text-4xl md:text-5xl font-bold text-gradient mb-4 float-animation">
+        ¡Hola! Este es tu tablero de progreso 👋
+      </h1>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        Organizá tus metas, revisá el calendario y no olvidés los eventos clave con herramientas inteligentes y seguimiento personalizado.
+      </p>
+    </div>
+  </section>
+
+  <!-- Layout principal: metas | calendario | eventos -->
+  <main class="max-w-6xl mx-auto px-6 pb-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Columna metas (izq) -->
+      <aside class="lg:col-span-3 card-gradient border border-white/50 rounded-3xl shadow-lg card-hover p-6 relative overflow-hidden">
+        <!-- Decorative background elements -->
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-[var(--carmesi)]/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-[var(--carmesi)]/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+        
+        <div class="flex items-center gap-3 mb-6 relative z-10">
+          <div class="w-10 h-10 rounded-2xl icon-gradient flex items-center justify-center pulse-glow">
+            <i data-lucide="target" class="w-6 h-6 text-white"></i>
+          </div>
+          <h2 class="text-xl font-bold text-gray-800">Metas</h2>
+        </div>
+
+        <!-- Meta 1 -->
+        <div class="mb-8 relative z-10">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm font-semibold text-gray-800">Definir situación militar</span>
+            <span id="pct1" class="text-sm font-bold text-[var(--carmesi)] bg-[var(--carmesi)]/10 px-2 py-1 rounded-lg">0%</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <!-- Barra vertical -->
+            <div class="relative h-56 w-6 glass rounded-full overflow-hidden border border-white/50">
+              <div id="bar1" class="absolute bottom-0 left-0 w-full icon-gradient transition-all duration-500" style="height:0%"></div>
+            </div>
+            <!-- Control deslizante vertical -->
+            <input id="range1" type="range" min="0" max="100" value="0"
+                   style="writing-mode: bt-lr; -webkit-appearance: slider-vertical; appearance: slider-vertical; height: 14rem;"
+                   class="accent-[var(--carmesi)] hover:scale-105 transition-transform">
+          </div>
+        </div>
+
+        <!-- Meta 2 -->
+        <div class="relative z-10">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-sm font-semibold text-gray-800">Preparación Saber Pro</span>
+            <span id="pct2" class="text-sm font-bold text-[var(--carmesi)] bg-[var(--carmesi)]/10 px-2 py-1 rounded-lg">0%</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="relative h-56 w-6 glass rounded-full overflow-hidden border border-white/50">
+              <div id="bar2" class="absolute bottom-0 left-0 w-full icon-gradient transition-all duration-500" style="height:0%"></div>
+            </div>
+            <input id="range2" type="range" min="0" max="100" value="0"
+                   style="writing-mode: bt-lr; -webkit-appearance: slider-vertical; appearance: slider-vertical; height: 14rem;"
+                   class="accent-[var(--carmesi)] hover:scale-105 transition-transform">
+          </div>
+        </div>
+      </aside>
+
+      <!-- Calendario (centro) -->
+      <section class="lg:col-span-6 card-gradient border border-white/50 rounded-3xl shadow-lg card-hover p-6 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-500/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+        <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-green-500/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+        
+        <div class="flex items-center justify-between mb-6 relative z-10">
+          <button id="prev" class="px-4 py-2 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300 font-medium">←</button>
+          <div class="text-center">
+            <h2 id="monthLabel" class="text-xl font-bold text-gray-800"></h2>
+            <p class="text-sm text-gray-600">Calendario mensual</p>
+          </div>
+          <button id="next" class="px-4 py-2 rounded-xl glass border border-white/50 hover:scale-105 transition-all duration-300 font-medium">→</button>
+        </div>
+        <!-- Encabezados -->
+        <div class="grid grid-cols-7 text-center text-sm font-semibold text-gray-700 mb-3 relative z-10">
+          <div class="p-2">Lun</div><div class="p-2">Mar</div><div class="p-2">Mié</div><div class="p-2">Jue</div><div class="p-2">Vie</div><div class="p-2">Sáb</div><div class="p-2">Dom</div>
+        </div>
+        <!-- Celdas -->
+        <div id="grid" class="grid grid-cols-7 gap-2 text-sm relative z-10"></div>
+        <div class="glass rounded-xl border border-white/50 p-4 mt-4 relative z-10">
+          <p class="text-sm text-gray-600">
+            <i data-lucide="info" class="w-4 h-4 inline mr-2 text-[var(--carmesi)]"></i>
+            Consejo: hacé clic en un día para marcarlo como realizado.
+          </p>
+        </div>
+      </section>
+
+      <!-- Eventos (der) -->
+      <aside class="lg:col-span-3">
+        <div class="card-gradient border border-white/50 rounded-3xl shadow-lg card-hover p-6 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-purple-500/5 to-transparent rounded-full -translate-y-16 translate-x-16"></div>
+          <div class="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-indigo-500/5 to-transparent rounded-full translate-y-12 -translate-x-12"></div>
+          
+          <div class="flex items-center gap-3 mb-6 relative z-10">
+            <div class="w-10 h-10 rounded-2xl icon-gradient flex items-center justify-center pulse-glow">
+              <i data-lucide="calendar-clock" class="w-6 h-6 text-white"></i>
+            </div>
+            <h2 class="text-xl font-bold text-gray-800">Eventos importantes</h2>
+          </div>
+
+          <div class="space-y-4 relative z-10">
+            <!-- Evento 1 -->
+            <div class="glass border border-white/50 rounded-2xl p-5 hover:scale-105 transition-all duration-300">
+              <div class="flex items-start gap-4">
+                <div class="w-8 h-8 rounded-lg icon-gradient flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="shield" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-800 mb-2">Situación militar</p>
+                  <p class="text-sm text-gray-600 leading-relaxed">Recordá: en <strong class="text-[var(--carmesi)]">1 año</strong> debés definir tu situación militar. <em>¡Tenés un deber con tu nación!</em></p>
+                </div>
+              </div>
+            </div>
+            <!-- Evento 2 -->
+            <div class="glass border border-white/50 rounded-2xl p-5 hover:scale-105 transition-all duration-300">
+              <div class="flex items-start gap-4">
+                <div class="w-8 h-8 rounded-lg icon-gradient flex items-center justify-center flex-shrink-0">
+                  <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                  <p class="font-semibold text-gray-800 mb-2">Saber Pro</p>
+                  <p class="text-sm text-gray-600 leading-relaxed">Las próximas pruebas son en <strong class="text-[var(--carmesi)]">8 meses</strong>. Recordá inscribirte y pagarlas.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer section -->
+  <footer class="glass border-t border-white/20 mt-16">
+    <div class="max-w-6xl mx-auto px-6 py-8">
+      <div class="text-center">
+        <div class="flex items-center justify-center space-x-3 mb-4">
+          <div class="w-8 h-8 rounded-lg icon-gradient flex items-center justify-center">
+            <i data-lucide="trending-up" class="w-4 h-4 text-white"></i>
+          </div>
+          <span class="text-lg font-bold text-gradient">Grow Up Together</span>
+        </div>
+        <p class="text-sm text-gray-600">
+          Creciendo juntos hacia un futuro mejor • © 2024
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+    
+    // Add some interactive particles
+    document.addEventListener('DOMContentLoaded', function() {
+      const particles = document.querySelector('.particles');
+      
+      // Add more dynamic particles
+      for (let i = 0; i < 15; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 8 + 's';
+        particle.style.animationDuration = (Math.random() * 4 + 6) + 's';
+        particles.appendChild(particle);
+      }
+    });
+
+    // Saludo con nombre desde profile.html si existe
+    (function(){
+      const data = localStorage.getItem('gut_profile_v1');
+      if(!data) return;
+      try{
+        const {nombre} = JSON.parse(data);
+        if(nombre){
+          const s = document.getElementById('saludo');
+          s.textContent = `¡Hola, ${nombre}! Este es tu tablero de progreso 👋`;
+        }
+      }catch(e){}
+    })();
+
+    // ====== Metas (sliders -> barras + persistencia) ======
+    const GOALS_KEY = 'gut_goals_v1';
+    const range1 = document.getElementById('range1');
+    const range2 = document.getElementById('range2');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const pct1 = document.getElementById('pct1');
+    const pct2 = document.getElementById('pct2');
+
+    function applyGoal(n, val){
+      const bar = n===1?bar1:bar2;
+      const pct = n===1?pct1:pct2;
+      bar.style.height = val + '%';
+      pct.textContent = val + '%';
+    }
+    function saveGoals(){
+      localStorage.setItem(GOALS_KEY, JSON.stringify({g1: range1.value, g2: range2.value}));
+    }
+    function loadGoals(){
+      const raw = localStorage.getItem(GOALS_KEY);
+      if(!raw) return;
+      const {g1,g2} = JSON.parse(raw);
+      if(g1!=null){ range1.value = g1; applyGoal(1, +g1); }
+      if(g2!=null){ range2.value = g2; applyGoal(2, +g2); }
+    }
+    [range1, range2].forEach((r,i)=>{
+      r.addEventListener('input', e => applyGoal(i?2:1, +e.target.value));
+      r.addEventListener('change', saveGoals);
+    });
+    loadGoals();
+
+    // ====== Calendario ======
+    const monthLabel = document.getElementById('monthLabel');
+    const grid = document.getElementById('grid');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+
+    let current = new Date();
+    current.setDate(1); // primer día del mes
+
+    const MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+
+    function daysInMonth(y,m){ return new Date(y, m+1, 0).getDate(); }
+    function mondayIndex(day){ return (day + 6) % 7; } // 0=>Lun
+
+    function renderCalendar(){
+      const y = current.getFullYear();
+      const m = current.getMonth();
+      monthLabel.textContent = `${MONTHS[m]} ${y}`;
+      grid.innerHTML = '';
+
+      const first = new Date(y,m,1);
+      const offset = mondayIndex(first.getDay());
+      const total = daysInMonth(y,m);
+
+      // espacios iniciales
+      for(let i=0;i<offset;i++){
+        const cell = document.createElement('div');
+        cell.className = 'h-16 rounded-lg bg-transparent';
+        grid.appendChild(cell);
+      }
+      // días del mes
+      const today = new Date();
+      for(let d=1; d<=total; d++){
+        const cell = document.createElement('button');
+        cell.className = 'h-16 rounded-xl glass border border-white/50 text-center hover:scale-105 transition-all duration-300 relative';
+        cell.innerHTML = `<span class="absolute top-2 left-2 text-sm font-medium">${d}</span>`;
+        // resaltar hoy
+        if(d===today.getDate() && m===today.getMonth() && y===today.getFullYear()){
+          cell.classList.add('border-[var(--carmesi)]', 'icon-gradient', 'text-white');
+          cell.innerHTML = `<span class="absolute top-2 left-2 text-sm font-bold">${d}</span><span class="absolute bottom-1 right-1 text-[10px] px-2 py-1 rounded-lg bg-white/20 text-white font-medium">hoy</span>`;
+        }
+        // toggle "realizado"
+        cell.addEventListener('click', ()=>{
+          if(!cell.classList.contains('icon-gradient')){
+            cell.classList.toggle('bg-[var(--carmesi)]/10');
+            cell.classList.toggle('border-[var(--carmesi)]');
+            cell.classList.toggle('text-[var(--carmesi)]');
+          }
+        });
+        grid.appendChild(cell);
+      }
+    }
+
+    prev.addEventListener('click', ()=>{ current.setMonth(current.getMonth()-1); renderCalendar(); });
+    next.addEventListener('click', ()=>{ current.setMonth(current.getMonth()+1); renderCalendar(); });
+
+    renderCalendar();
+  </script>
+</body>
+</html>
